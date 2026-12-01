@@ -1,0 +1,43 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: reminder-service
+  config:
+    import: optional:nacos:reminder-service.yaml
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+      config:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        file-extension: yaml
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:3306/pet_vaccine?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+petvaccine:
+  jwt:
+    secret: ${JWT_SECRET:pet-vaccine-jwt-secret-qingruan-2026-please-change-in-prod}
+    ttl-hours: 12
+  crypto:
+    secret: ${DATA_SECRET:pet-vaccine-aes-secret-qingruan-2026}
+  reminder:
+    window-days: ${REMINDER_WINDOW:30}
+    cron: ${REMINDER_CRON:0 0 8 * * ?}
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

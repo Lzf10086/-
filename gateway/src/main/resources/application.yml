@@ -1,0 +1,41 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: pet-vaccine-gateway
+  config:
+    import: optional:nacos:pet-vaccine-gateway.yaml
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+      config:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        file-extension: yaml
+    gateway:
+      routes:
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/user/**
+        - id: pet-service
+          uri: lb://pet-service
+          predicates:
+            - Path=/api/pet/**
+        - id: vaccine-service
+          uri: lb://vaccine-service
+          predicates:
+            - Path=/api/vaccine/**
+        - id: reminder-service
+          uri: lb://reminder-service
+          predicates:
+            - Path=/api/reminder/**
+petvaccine:
+  jwt:
+    secret: ${JWT_SECRET:pet-vaccine-jwt-secret-qingruan-2026-please-change-in-prod}
+    ttl-hours: 12
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
